@@ -119,6 +119,7 @@ CFlie|AIR|38|CFlie||||||||NRF24L01|
 [JOYSWAY](Protocols_Details.md#JOYSWAY---84)||84|||||||||NRF24L01|XN297
 [KAMTOM](Protocols_Details.md#KAMTOM---104)||104|||||||||NRF24L01|XN297
 [KF606](Protocols_Details.md#KF606---49)||49|KF606|MIG320|ZCZ50||||||NRF24L01|XN297
+[KG31](Protocols_Details.md#KG31---113)||113|||||||||NRF24L01|XN297
 [KN](Protocols_Details.md#KN---9)||9|WLTOYS|FEILUN|||||||NRF24L01|
 [Kyosho](Protocols_Details.md#Kyosho---73)||73|FHSS|Hype|||||||A7105|
 [Kyosho2](Protocols_Details.md#Kyosho2---93)||93|KT-17||||||||NRF24L01|
@@ -2301,6 +2302,32 @@ CH1|CH2|CH3|CH4|CH5|CH6|CH7
 ST|TH|UNK1|UNK2|ST_TR|TH_TR|TH_DR
 
 Low battery telemetry in A1 with 0 = low batt
+
+## KG31 - *113*
+Models: KG31 2.4GHz remote (Marckee PP-KG31-2.4G) of Claro and Crestar DC ceiling fans.
+
+This is not an RC protocol: like the remote, the module only transmits when a button is "pressed", one press = 45 packets over ~130ms.
+
+No bind: the remote ID is fixed, the fan learns it with its own pairing procedure. The Claro manual describes: within 10 seconds of powering the fan, press On/Off 3 times then hold the 4th press 3 seconds until a beep (not tested with this protocol).
+
+Each remote transmits on one fixed RF channel, which differs between remotes. The RX number selects the RF channel: 0..63 = 2400..2463MHz, for example RX number 20 = 2420MHz.
+
+Option for this protocol is the remote ID: 0 = derived from the module ID (pair the fan to it), any other value = the second address byte of an existing remote (1..127, or -128..-1 for 0x80..0xFF) to control a fan already paired to that remote.
+
+A remote can be identified with the XN297Dump protocol in auto mode: 1Mb, scrambled, address length 5. It reports the RF channel to use as RX number, and an address made of ID0, ID1 and three zero bytes; ID1 is the value to use as option. The first address byte ID0 is sent as 0x80 + RF channel, a relation inferred from a few remotes and not confirmed.
+
+CH5|CH6|CH7|CH8|CH9|CH10
+---|---|---|---|---|---
+ONOFF|LIGHT|DIM|WIND|SPEED|TIMER
+
+ - ONOFF: press On/Off when the switch goes to +100%
+ - LIGHT: 3 positions, +100% light on (each press also steps the colour temperature), -100% light off, 0% nothing
+ - DIM: 3 positions, +100% brighter, -100% dimmer, 0% nothing
+ - WIND: press the "windy" (natural breeze) button when the switch goes to +100%
+ - SPEED: 6 zones from -100% (speed 1) to +100% (speed 6), a 6 position switch fits, the speed is sent each time the zone changes
+ - TIMER: 3 positions, sent each time the position changes, -100% 2h, 0% 4h, +100% 6h
+ - Switch positions at start up do not send anything
+ - The F/R (reverse) button has not been decoded
 
 ## KYOSHO2 - *93*
 Model: TX KT-17, Minium Edge 540, Minium Citabria

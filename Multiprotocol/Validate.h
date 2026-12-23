@@ -337,6 +337,7 @@
 	#undef	JIABAILE_NRF24L01_INO
 	#undef	JJRC345_NRF24L01_INO
 	#undef	KAMTOM_NRF24L01_INO
+	#undef	KG31_NRF24L01_INO
 	#undef	KN_NRF24L01_INO
 	#undef	KYOSHO2_NRF24L01_INO
 	#undef	LOLI_NRF24L01_INO
@@ -397,6 +398,7 @@
 	#undef	SHENQI_NRF24L01_INO
 	#undef	SHENQI2_NRF24L01_INO
 	#undef	JIABAILE_NRF24L01_INO
+	#undef	KG31_NRF24L01_INO		// fan remote, neither air nor surface
 	#undef	UDIRC_CCNRF_INO
 	#undef	KAMTOM_NRF24L01_INO
 	#undef	WL91X_CCNRF_INO
@@ -450,6 +452,7 @@
 	#undef	H8_3D_NRF24L01_INO
 	#undef	H36_NRF24L01_INO
 	#undef	JJRC345_NRF24L01_INO
+	#undef	KG31_NRF24L01_INO		// fan remote, neither air nor surface
 	#undef	KN_NRF24L01_INO
 	#undef	LOLI_NRF24L01_INO
 	#undef	NCC1701_NRF24L01_INO

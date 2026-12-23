@@ -250,6 +250,7 @@
 #define JIABAILE_NRF24L01_INO
 #define	JJRC345_NRF24L01_INO
 #define	KAMTOM_NRF24L01_INO
+//#define	KG31_NRF24L01_INO		// KG31 ceiling fan remote, not an RC protocol
 #define	KN_NRF24L01_INO
 #define	KYOSHO2_NRF24L01_INO
 #define	LOLI_NRF24L01_INO
@@ -773,6 +774,8 @@ const PPM_Parameters PPM_prot[14*NBR_BANKS]=	{
 		KF606_KF606
 		KF606_MIG320
 		KF606_ZCZ50
+	PROTO_KG31
+		NONE
 	PROTO_KN
 		WLTOYS
 		FEILUN
